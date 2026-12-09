@@ -6,5 +6,14 @@ resource "aws_networkmanager_site_to_site_vpn_attachment" "networkmanager_site_t
   routing_policy_label = each.value.routing_policy_label
   tags                 = each.value.tags
   tags_all             = each.value.tags_all
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
